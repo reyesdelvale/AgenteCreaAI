@@ -1,0 +1,20 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Reportes generados localmente
+reports/*.md
+reports/*.json
+!reports/.gitkeep
+
+# Sistema operativo
+.DS_Store

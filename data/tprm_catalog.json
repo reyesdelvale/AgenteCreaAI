@@ -1,0 +1,121 @@
+{
+  "elevated_risk_jurisdictions": [
+    "islas caiman",
+    "panama",
+    "islas virgenes",
+    "belice",
+    "seychelles",
+    "paraiso fiscal",
+    "jurisdiccion de alto riesgo",
+    "offshore"
+  ],
+  "risk_signals": [
+    {
+      "id": "SIG-AML-CASH",
+      "dimension": "aml_integridad",
+      "points": 20,
+      "label": "Solicitud de pagos en efectivo o fuera de cuentas corporativas",
+      "patterns": ["efectivo", "cash", "cuenta personal", "tercero no vinculado", "sin factura"],
+      "control": "Exigir facturación formal y pagos exclusivamente a cuenta bancaria corporativa verificada del titular.",
+      "clause_id": "CL-AML"
+    },
+    {
+      "id": "SIG-AML-UBO",
+      "dimension": "aml_integridad",
+      "points": 15,
+      "label": "Beneficiario final (UBO) opaco o estructura societaria no declarada",
+      "patterns": ["beneficiario final", "ubo", "accionistas ocultos", "sociedad de papel", "sin socios declarados", "no entrega socios"],
+      "control": "Recabar declaración jurada de Beneficiario Final (UBO >= 10%) y malla societaria antes del alta.",
+      "clause_id": "CL-AML"
+    },
+    {
+      "id": "SIG-ETH-COI",
+      "dimension": "aml_integridad",
+      "points": 18,
+      "label": "Posible conflicto de interés, vinculación PEP o incentivo indebido",
+      "patterns": ["pep", "familiar", "pariente", "conflicto de interes", "comision informal", "soborno", "regalo"],
+      "control": "Ejecutar screening PEP/listas restrictivas y exigir declaración de conflicto de interés con recusal del decisor.",
+      "clause_id": "CL-ETHICS"
+    },
+    {
+      "id": "SIG-SANCTIONS",
+      "dimension": "aml_integridad",
+      "points": 25,
+      "label": "Antecedentes adversos, litigios graves o coincidencia en listas restrictivas",
+      "patterns": ["lista restrictiva", "sancionado", "investigado por fraude", "multa regulatoria", "noticias adversas", "ofac"],
+      "control": "Bloquear alta automática y escalar verificación reforzada a Compliance/Legal con respaldo documental.",
+      "clause_id": "CL-AML"
+    },
+    {
+      "id": "SIG-JUR-HIGH",
+      "dimension": "jurisdiccion",
+      "points": 20,
+      "label": "Operación o facturación desde jurisdicción de riesgo elevado / offshore",
+      "patterns": ["islas caiman", "panama", "islas virgenes", "belice", "seychelles", "paraiso fiscal", "jurisdiccion de alto riesgo", "offshore"],
+      "control": "Aplicar debida diligencia reforzada (EDD) validando sustancia económica y respaldo tributario.",
+      "clause_id": "CL-AML"
+    },
+    {
+      "id": "SIG-PRIV-DATA",
+      "dimension": "privacidad_seguridad",
+      "points": 15,
+      "label": "Acceso o tratamiento de datos personales o sensibles de clientes/colaboradores",
+      "patterns": ["datos personales", "base de clientes", "rut", "correos", "planilla", "datos sensibles", "crm", "pii"],
+      "control": "Firmar Acuerdo de Encargo de Tratamiento (DPA), aplicar principio de minimización y cifrado en tránsito/reposo.",
+      "clause_id": "CL-DPA"
+    },
+    {
+      "id": "SIG-SEC-NO-CERT",
+      "dimension": "privacidad_seguridad",
+      "points": 12,
+      "label": "Controles de ciberseguridad no acreditados o sin evidencia de auditoría",
+      "patterns": ["sin iso", "sin certificacion", "sin soc2", "sin politicas de seguridad", "acceso directo a produccion", "servidor compartido"],
+      "control": "Aplicar cuestionario de seguridad de terceros y exigir evidencias de control de acceso, respaldos y gestión de brechas.",
+      "clause_id": "CL-AUDIT"
+    },
+    {
+      "id": "SIG-OPS-SUB",
+      "dimension": "operacion_terceros",
+      "points": 10,
+      "label": "Uso de subcontratistas (cuartas partes) sin validación previa",
+      "patterns": ["subcontrat", "cuarta parte", "terceriza", "freelancer externo"],
+      "control": "Exigir notificación y aprobación previa por escrito para cualquier subcontratación relevante.",
+      "clause_id": "CL-SUB"
+    },
+    {
+      "id": "SIG-OPS-NO-CONTRACT",
+      "dimension": "operacion_terceros",
+      "points": 12,
+      "label": "Inicio de operación sin contrato formal o sin SLA definido",
+      "patterns": ["sin contrato", "solo orden de compra", "urgente sin revisar", "sin sla"],
+      "control": "Formalizar contrato marco con niveles de servicio (SLA) y cláusulas de compliance antes de iniciar operaciones.",
+      "clause_id": "CL-SLA"
+    }
+  ],
+  "clauses": {
+    "CL-AML": {
+      "title": "Cláusula de Prevención de Lavado de Activos (AML/KYC)",
+      "summary": "Obliga al proveedor a mantener información veraz de beneficiario final, operar por canales bancarios trazables y cooperar ante requerimientos de debida diligencia."
+    },
+    "CL-ETHICS": {
+      "title": "Cláusula Anticorrupción y Conflictos de Interés",
+      "summary": "Prohíbe pagos indebidos, sobornos y conflictos de interés no declarados, facultando el término anticipado inmediato ante incumplimiento."
+    },
+    "CL-DPA": {
+      "title": "Anexo de Protección de Datos Personales (DPA)",
+      "summary": "Limita el tratamiento exclusivamente a la finalidad contratada, exige medidas de seguridad técnicas, prohíbe uso secundario y fija plazo de notificación de brechas."
+    },
+    "CL-AUDIT": {
+      "title": "Cláusula de Derecho de Auditoría y Seguridad",
+      "summary": "Otorga derecho de inspección documental/técnica sobre controles críticos y exige evidencias periódicas de ciberseguridad."
+    },
+    "CL-SUB": {
+      "title": "Cláusula de Control de Subcontratistas",
+      "summary": "Prohíbe delegar servicios o datos críticos a subcontratistas sin autorización previa escrita y mantiene responsabilidad solidaria del proveedor."
+    },
+    "CL-SLA": {
+      "title": "Cláusula de Continuidad, SLA y Término Anticipado",
+      "summary": "Define niveles mínimos de servicio, planes de continuidad operativa y causales objetivas de salida ordenada."
+    }
+  }
+}

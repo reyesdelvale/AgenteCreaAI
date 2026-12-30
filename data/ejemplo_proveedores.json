@@ -1,0 +1,12 @@
+[
+  {
+    "case_id": "LOTE-TPRM-01",
+    "vendor_name": "NubeSegura Chile SpA",
+    "description": "Proveedor SaaS en Chile con certificación ISO 27001 y contrato marco formal. No accede a datos personales."
+  },
+  {
+    "case_id": "LOTE-TPRM-02",
+    "vendor_name": "Global Offshore Trading Ltd.",
+    "description": "Proveedor en Panamá que solicita pago en efectivo sin contrato formal y no entrega socios ni beneficiario final."
+  }
+]
